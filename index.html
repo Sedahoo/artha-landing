@@ -1,190 +1,38 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Artha — an assistant you text</title>
-  <meta name="description" content="Artha is a personal assistant you text. It reads your mail and calendar, books and reschedules, and asks before it does anything that matters.">
-  <link rel="icon" href="favicon.ico">
-  <link rel="stylesheet" href="font.css">
-  <link rel="stylesheet" href="vendor/devices-iphone14pro.css">
-  <link rel="stylesheet" href="styles.css">
-  <script src="main.js" defer></script>
-  <script src="flow.js" defer></script>
-  <script type="module" src="nokia-hero.js"></script>
-  <script src="signup.js" defer></script>
-  <script src="chat-pay.js" defer></script>
-</head>
-<body>
-
-<header class="nav">
-  <a class="brand" href="#top" aria-label="Artha home"><img src="assets/artha-lockup.svg" alt="Artha"></a>
-  <nav class="links" aria-label="Main">
-    <a href="#how">How it works</a>
-    <a href="#ask">Approvals</a>
-    <a href="#privacy">Privacy</a>
-  </nav>
-  <a class="btn btn-sm" href="#join">Get early access</a>
-</header>
-
-<main id="top">
-
-  <!-- 1. Hero -->
-  <section class="hero">
-    <div class="stage">
-      <div class="hero-copy">
-      <h1 class="ts-title">Text it.<br>It gets done.</h1>
-      <form class="signup" data-source="hero" novalidate>
-        <label class="sr" for="email-hero">Email address</label>
-        <input id="email-hero" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" required>
-        <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="btn" type="submit">Get early access</button>
-        <p class="signup-msg" role="status" aria-live="polite"></p>
-      </form>
-    </div>
-
-      <figure class="hero-device" aria-label="A classic phone showing a text conversation with Artha"></figure>
-    </div>
-  </section>
-
-  <!-- 2. Context section (below the hero) -->
-  <section class="context" id="context">
-    <h2 class="ts-title">Artha knows what your apps don’t.</h2>
-
-    <div class="scene">
-      <span class="float f1" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
-      <span class="float f2" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
-      <span class="float f3" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 13.5 21 5l-4.5 15-4-6-6-1.5Z"/><path d="m12.5 14 4.5-9"/></svg></span>
-      <span class="float f4" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="13" rx="2"/><path d="M2.5 10h19M6 15h4"/></svg></span>
-      <span class="float f5" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
-      <span class="float f6" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
-
-      <article class="card">
-        <div class="cover" role="img" aria-label="Painted cover image"></div>
-        <div class="card-body">
-          <h3><img src="assets/artha-mark.svg" alt="" class="card-mark">This week</h3>
-          <div class="tabs" role="tablist">
-            <button role="tab" aria-selected="true">Travel</button>
-            <button role="tab" aria-selected="false">Bills</button>
-            <button role="tab" aria-selected="false">Plans</button>
-          </div>
-          <div class="rows">
-            <div class="row head"><span>Item</span><span>Status</span></div>
-            <div class="row"><span>Flight to Mumbai, Fri 7:40</span><span class="tag">On time</span></div>
-            <div class="row"><span>Cab to airport, Fri 4:45</span><span class="tag wait">Needs your yes</span></div>
-            <div class="row"><span>Hotel check-in, Fri</span><span class="tag">Confirmed</span></div>
-            <div class="row"><span>Return flight, Sun</span><span class="tag">Watching</span></div>
-          </div>
-        </div>
-
-        <div class="bubble user">
-          <p class="im-b me tail">Push my Saturday dinner to Sunday and let Riya know.</p>
-        </div>
-        <div class="bubble agent">
-          <p class="who"><span class="avatar sm"><img src="assets/artha-mark.svg" alt=""></span>Artha</p>
-          <span class="typing" aria-hidden="true"><i></i><i></i><i></i></span>
-          <p class="typed im-b ai tail" data-text="Got it. Sunday 8 pm is free for both of you, so I'll move it and draft a note to Riya for you to approve…"></p>
-        </div>
-      </article>
-    </div>
-
-    <div class="cols">
-      <div>
-        <h3>One place for everything</h3>
-        <p>Mail, calendar, flights and bills come together, so Artha answers with the full picture instead of guessing.</p>
-      </div>
-      <div>
-        <h3>Lives in your texts</h3>
-        <p>No new app to install. Text Artha the way you’d text a friend, and get a reply you can act on.</p>
-      </div>
-      <div>
-        <h3>You stay in charge</h3>
-        <p>Artha drafts and prepares. Anything that sends, books or pays waits for your yes.</p>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- 3. How it works: a request becomes a visible plan -->
-  <section class="flow" id="how">
-    <div class="flow-copy">
-      <h2 class="ts-title">See every step it takes.</h2>
-      <p>Each text turns into a plan you can follow: what Artha checks, what it prepares, and where it stops to ask you.</p>
-    </div>
-    <div class="flow-tabs" role="tablist" aria-label="Examples"></div>
-    <div class="flow-prompt" aria-live="polite">
-      <span class="avatar sm"><img src="assets/artha-mark.svg" alt=""></span>
-      <span class="flow-text"></span><span class="flow-caret" aria-hidden="true"></span>
-      <span class="flow-send" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span>
-    </div>
-    <div class="flow-canvas">
-      <svg class="flow-svg" viewBox="0 40 1200 440" role="img" aria-label="Diagram of the steps Artha takes for this example"></svg>
-    </div>
-    <p class="flow-note">Examples of how Artha works.</p>
-  </section>
-
-  <!-- 4. Approvals -->
-  <section class="ask" id="ask">
-    <div class="ask-copy">
-      <h2 class="ts-title">It asks.<br>You decide.</h2>
-      <p>Every booking, message and payment comes to you first, with the details spelled out. Reply yes and it goes ahead. Payments need a short code, so a quick “ok” can’t spend your money.</p>
-    </div>
-    <figure class="pay-stage" aria-label="A text conversation approving a bill payment, then booking a cab with a voice note">
-      <div class="device device-iphone-14-pro device-black pay-phone">
-        <div class="device-frame">
-          <div class="device-screen iphone">
-                <div class="status" aria-hidden="true"><span>9:41</span><span class="icons"><svg class="sb-cell" viewBox="0 0 18 12"><rect x="0" y="7.5" width="3.2" height="4.5" rx="1"/><rect x="4.8" y="5.2" width="3.2" height="6.8" rx="1"/><rect x="9.6" y="2.7" width="3.2" height="9.3" rx="1"/><rect x="14.4" y="0" width="3.2" height="12" rx="1"/></svg><svg class="sb-wifi" viewBox="0 0 16 12"><path d="M8 2.4c2.3 0 4.5.9 6.1 2.4.13.12.33.12.45 0l1.2-1.2a.33.33 0 0 0 0-.47A11.3 11.3 0 0 0 .25 3.13a.33.33 0 0 0 0 .47l1.2 1.2c.12.12.32.12.45 0A8.8 8.8 0 0 1 8 2.4Zm0 3.9c1.25 0 2.46.47 3.4 1.3.12.12.32.12.44 0l1.2-1.2a.33.33 0 0 0 0-.48 7.3 7.3 0 0 0-10.1 0 .33.33 0 0 0 0 .48l1.2 1.2c.12.12.32.12.44 0A5 5 0 0 1 8 6.3Zm2.4 2.64a.32.32 0 0 0 0-.47 3.56 3.56 0 0 0-4.8 0 .32.32 0 0 0 0 .47l2.08 2.1c.12.12.33.12.46 0l2.26-2.1Z"/></svg><svg class="sb-bat" viewBox="0 0 28 13"><rect x=".5" y=".5" width="24" height="12" rx="3.8" fill="none" stroke="currentColor" stroke-opacity=".35"/><rect x="2" y="2" width="17" height="9" rx="2.4"/><path d="M26 4.3v4.4c.9-.37 1.5-1.24 1.5-2.2s-.6-1.83-1.5-2.2Z" opacity=".4"/></svg></span></div>
-        <div class="im-head">
-          <span class="im-back glass" aria-hidden="true"><svg viewBox="0 0 12 20"><path d="M10 2 2 10l8 8"/></svg><span class="im-badge">2</span></span>
-          <span class="avatar"><img src="assets/artha-mark.svg" alt=""></span>
-          <span class="name glass">Artha <svg viewBox="0 0 8 12"><path d="M2 1.5 6.5 6 2 10.5"/></svg></span>
-        </div>
-        <div class="im-thread">
-          <p class="im-meta">Text Message<br>Today 9:12 AM</p>
-          <p class="b ai ">Your electricity bill is due Monday: <b>₹2,184</b>, from your card ending 4021.</p>
-          <p class="b ai tail">Reply <b>YES 7Q2</b> to pay, or <b>NO</b> to skip.</p>
-          <p class="b me tail">YES 7Q2</p>
-          <p class="b ai tail">Paid. The receipt is in your email.</p>
-          <div class="b me tail voice"><button type="button" class="voice-row" aria-label="Play voice note, 4 seconds"><span class="voice-play" aria-hidden="true"><svg viewBox="0 0 12 14"><path class="i-play" d="M1.5 1.2v11.6L11 7z"/><path class="i-pause" d="M1.5 1.5h3v11h-3zM7.5 1.5h3v11h-3z"/></svg></span><svg class="voice-wave" viewBox="0 0 104 26" aria-hidden="true"><path class="w-all" d="M2 9.5v7M6 2v22M10 3v20M14 1.5v23M18 7v12M22 3.5v19M26 6v14M30 5v16M34 4.5v17M38 6v14M42 7v12M46 11.5v3M50 11.5v3M54 4.5v17M58 5v16M62 1v24M66 4.5v17M70 4v18M74 6v14M78 3.5v19M82 8v10M86 4.5v17M90 5v16M94 5.5v15M98 7v12M102 10.5v5"/><path class="w-played" d="M2 9.5v7M6 2v22M10 3v20M14 1.5v23M18 7v12M22 3.5v19M26 6v14M30 5v16M34 4.5v17M38 6v14M42 7v12M46 11.5v3M50 11.5v3M54 4.5v17M58 5v16M62 1v24M66 4.5v17M70 4v18M74 6v14M78 3.5v19M82 8v10M86 4.5v17M90 5v16M94 5.5v15M98 7v12M102 10.5v5"/></svg><span class="voice-time">0:04</span></button><span class="voice-text">“Book me a cab to the airport for 4:45 tomorrow morning.”</span></div>
-          <p class="b ai tail">Airport cab, tomorrow 4:45 am, about ₹640. Book it?</p>
-          <p class="b me tail">Yes</p>
-          <p class="b ai tail">Booked. I’ll text you the driver’s details at 4:30.</p>
-          <p class="im-delivered">Read 9:13 AM</p>
-        </div>
-        <div class="im-input" aria-hidden="true"><span class="plus glass"><svg viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg></span><span class="field glass"><span class="field-text"></span><span class="field-ph">Text Message</span><span class="mic"><svg viewBox="0 0 16 22"><rect x="4.5" y="1.5" width="7" height="12" rx="3.5"/><path d="M1.5 10.5a6.5 6.5 0 0 0 13 0M8 17v3.5"/></svg></span><span class="im-send"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span></span></div>
-          </div>
-        </div>
-        <div class="device-stripe"></div><div class="device-header"></div><div class="device-sensors"></div>
-        <div class="device-btns"></div><div class="device-power"></div><div class="device-home"></div>
-      </div>
-    </figure>
-  </section>
-
-  <!-- 4. Privacy -->
-  <section class="privacy" id="privacy">
-    <h2 class="ts-title">Your passwords stay locked.</h2>
-    <p>Logins live in an encrypted vault. Artha fills them in when a site asks, but never reads or repeats them, and you can disconnect any account at any time.</p>
-  </section>
-
-  <!-- 5. Close -->
-  <section class="close" id="join">
-    <img src="assets/artha-mark.svg" alt="" class="close-mark">
-    <h2 class="ts-title">Artha is in early access.</h2>
-    <form class="signup" data-source="footer" novalidate>
-        <label class="sr" for="email-footer">Email address</label>
-        <input id="email-footer" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" required>
-        <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="btn" type="submit">Get early access</button>
-        <p class="signup-msg" role="status" aria-live="polite"></p>
-      </form>
-  </section>
-</main>
-
-<footer class="foot">
-  <img src="assets/artha-lockup.svg" alt="Artha">
-  <a href="mailto:contact@artha.cc">contact@artha.cc</a>
-  <a class="foot-credits" href="credits.html">Photo credits</a>
-</footer>
-
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Artha</title>
+    <meta name="description" content="Artha. A new site is on its way." />
+    <link rel="canonical" href="https://artha.cc/" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <style>
+      html, body { height: 100%; margin: 0; }
+      body {
+        display: grid; place-items: center;
+        background: #fff; color: #111;
+        font: 15px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      main { display: grid; justify-items: center; gap: 28px; padding: 24px; text-align: center; }
+      svg { width: min(260px, 62vw); height: auto; }
+      p { margin: 0; color: #666; }
+      a { color: #111; text-decoration: none; border-bottom: 1px solid #ccc; }
+      a:hover { border-color: #111; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <svg viewBox="0 0 1371.79 400" role="img" aria-label="Artha">
+        <title>Artha</title>
+        <g fill="currentColor">
+<path d="M174.45 8.32 A10 10 0 0 1 188.32 5.55 L254.88 49.92 A10 10 0 0 1 257.66 63.79 L97.73 303.68 A10 10 0 0 1 83.86 306.45 L17.30 262.08 A10 10 0 0 1 14.53 248.21 Z M199.93 145.39 A10 10 0 0 1 202.70 131.53 L269.27 87.15 A10 10 0 0 1 283.13 89.92 L447.32 336.21 A10 10 0 0 1 444.55 350.08 L377.99 394.45 A10 10 0 0 1 364.12 391.68 Z M0.00 310.00 A10 10 0 0 1 10.00 300.00 L307.42 300.00 A10 10 0 0 1 317.42 310.00 L317.42 390.00 A10 10 0 0 1 307.42 400.00 L10.00 400.00 A10 10 0 0 1 0.00 390.00 Z M189.94 165.36 L189.11 164.81 L201.59 146.09 L214.07 164.81 L213.24 165.36 A14 14 0 0 0 189.94 165.36 Z M126.34 300.00 L126.34 301.00 L98.32 301.00 L113.86 277.68 L114.70 278.23 A14 14 0 0 0 126.34 300.00 Z M288.49 278.23 L289.32 277.68 L304.87 301.00 L276.84 301.00 L276.84 300.00 A14 14 0 0 0 288.49 278.23 Z M57.70 289.01 L58.25 288.18 L77.49 301.00 L54.37 301.00 L54.37 300.00 A6 6 0 0 0 57.70 289.01 Z M245.30 103.12 L245.86 103.96 L216.74 123.37 L236.15 94.25 L236.98 94.80 A6 6 0 0 0 245.30 103.12 Z M317.42 341.45 L316.42 341.45 L316.42 318.33 L329.25 337.57 L328.41 338.12 A6 6 0 0 0 317.42 341.45 Z"/>
+<path d="M562.87 312.00H605.77L624.39 259.00H713.04L731.65 312.00H774.56L693.80 88.00H643.63ZM636.38 223.98 668.87 129.33 701.05 223.98Z M791.60 312.00H831.98V214.83C831.98 188.96 844.60 178.23 870.47 178.23H886.25V143.53H870.79C849.96 143.53 837.03 153.62 830.40 176.34L829.46 143.53H791.60Z M971.43 312.00H1007.40V280.77H983.73C969.54 280.77 962.91 275.72 962.91 259.94V174.76H1007.40V143.53H962.91V104.09H922.53V143.53H896.03V174.76H922.53V263.73C922.53 297.17 937.99 312.00 971.43 312.00Z M1029.80 312.00H1070.18V214.51C1070.18 187.06 1084.06 172.55 1106.14 172.55C1125.71 172.55 1134.85 186.12 1134.85 213.57V312.00H1175.24V203.79C1175.24 166.24 1155.36 139.74 1118.13 139.74C1097.31 139.74 1079.33 148.26 1070.18 165.93V88.00H1029.80Z M1259.79 315.79C1287.24 315.79 1308.69 304.11 1317.21 286.13V286.45C1320.68 306.95 1334.25 313.26 1352.23 313.26C1357.91 313.26 1364.22 312.63 1367.06 312.00V282.66H1361.69C1355.38 282.66 1352.23 280.14 1352.23 270.99V209.78C1352.23 164.98 1327.31 139.74 1279.35 139.74C1237.71 139.74 1210.57 159.93 1203.95 195.27L1244.96 197.16C1248.75 180.12 1259.79 170.97 1279.35 170.97C1300.80 170.97 1311.85 183.28 1311.85 206.94L1256.00 217.98C1219.09 225.24 1201.11 240.70 1201.11 269.72C1201.11 299.06 1224.45 315.79 1259.79 315.79ZM1267.99 286.45C1251.90 286.45 1243.07 279.19 1243.07 265.94C1243.07 254.26 1250.33 246.69 1268.31 243.22L1311.85 234.39V243.85C1311.85 269.41 1294.81 286.45 1267.99 286.45Z"/>
+        </g>
+      </svg>
+      <p>A new site is on its way.</p>
+      <a href="mailto:contact@artha.cc">contact@artha.cc</a>
+    </main>
+  </body>
 </html>

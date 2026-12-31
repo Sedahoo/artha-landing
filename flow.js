@@ -90,8 +90,9 @@
     const order = [];   // [{node, wiresIn:[]}] in reveal order
     const node = (x, y, w, round) => {
       const g = el('g', { class: 'flow-node' }, nodes);
-      el('rect', { x, y, width: w, height: S, rx: round ? S / 2 : 14, class: 'flow-box' }, g);
-      if (round) el('rect', { x: x + S / 2, y, width: w - S / 2, height: S, rx: 14, class: 'flow-box flow-box-r' }, g);
+      // the trigger is one outline: half circle on the left, rounded corners on the right
+      if (round) el('path', { d: `M${x + S / 2} ${y}H${x + w - 14}a14 14 0 0 1 14 14v${S - 28}a14 14 0 0 1 -14 14H${x + S / 2}a${S / 2} ${S / 2} 0 0 1 0 ${-S}Z`, class: 'flow-box' }, g);
+      else el('rect', { x, y, width: w, height: S, rx: 14, class: 'flow-box' }, g);
       ports(g, x, y, w);
       return g;
     };
@@ -144,7 +145,7 @@
       icon(g, b.icon, X.br + S / 2, y + S / 2);
       label(g, b.label, X.br + S / 2, y + S + 24);
       const w = wire(prevX, Y + S / 2, X.br, y + S / 2); wires.appendChild(w);
-      const tag = el('text', { x: X.br - 18, y: y + S / 2 - 12, class: 'flow-tag', 'text-anchor': 'end' }, wires);
+      const tag = el('text', { x: X.br - 18, y: y + S / 2 + (i ? 22 : -12), class: 'flow-tag', 'text-anchor': 'end' }, wires);
       tag.textContent = i ? 'if you say no' : 'if you say yes';
       order.push({ g, w: [w], tag });
     });

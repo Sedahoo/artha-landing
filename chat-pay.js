@@ -14,6 +14,36 @@
   const input = phone.querySelector('.im-input');
   const inputVisible = () => true;
 
+  // Tap the voice note to hear it. The conversation holds still while it plays.
+  const audio = new Audio('assets/voice-note.mp3');
+  audio.preload = 'none';
+  let noteEl = null;
+  const playing = () => !!noteEl && !audio.paused && !audio.ended;
+  const clock = s => `0:${String(Math.round(s)).padStart(2, '0')}`;
+  function paint() {
+    if (!noteEl) return;
+    const on = playing(), len = audio.duration || 4;
+    noteEl.classList.toggle('playing', on);
+    noteEl.classList.toggle('started', audio.currentTime > 0 && !audio.ended);
+    noteEl.style.setProperty('--played', audio.currentTime / len);
+    noteEl.querySelector('.voice-time').textContent =
+      audio.currentTime > 0 && !audio.ended ? clock(audio.currentTime) : noteEl.dataset.len;
+    noteEl.querySelector('.voice-row').setAttribute('aria-label', on ? 'Pause voice note' : 'Play voice note, 4 seconds');
+    if (on) requestAnimationFrame(paint);
+  }
+  ['play', 'pause', 'ended'].forEach(t => audio.addEventListener(t, paint));
+  thread.addEventListener('click', e => {
+    const note = e.target.closest('.voice');
+    if (!note) return;
+    if (note !== noteEl) {                  // a new loop made a fresh bubble
+      audio.pause();
+      audio.currentTime = 0;
+      noteEl = note;
+      note.dataset.len = note.querySelector('.voice-time').textContent;
+    }
+    if (audio.paused) audio.play().catch(() => {}); else audio.pause();
+  });
+
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce) return;                       // keep the static conversation
 
@@ -24,7 +54,18 @@
     ['ai', 'I won’t pay on an “ok”. To pay ₹2,184, reply <b>YES 7Q2</b>.'],
     ['me', 'YES 7Q2'],
     ['ai', 'Paid. The receipt is in your email.'],
+    ['voice', 4],                           // seconds recorded; the bubble itself is in the HTML
+    ['ai', 'Airport cab, tomorrow 4:45 am, about ₹640. Book it?'],
+    ['me', 'Yes'],
+    ['ai', 'Booked. I’ll text you the driver’s details at 4:30.'],
   ];
+  const voiceNote = thread.querySelector('.voice').cloneNode(true);
+
+  // what the text field shows while a voice note is being recorded
+  const rec = document.createElement('span');
+  rec.className = 'rec';
+  rec.innerHTML = `<i class="rec-dot"></i><span class="rec-time"></span><span class="rec-bars">${'<i></i>'.repeat(22)}</span>`;
+  phone.querySelector('.field').append(rec);
 
   // Spring easing as CSS linear(), from a damped spring (bounce ≈ 0.4).
   const spring = (() => {
@@ -42,7 +83,7 @@
 
   const wait = ms => new Promise(r => setTimeout(r, ms));
   let visible = true, run = 0;
-  const gate = async id => { while (!visible) { await wait(200); } if (id !== run) throw 0; };
+  const gate = async id => { while (!visible || playing()) { await wait(200); } if (id !== run) throw 0; };
 
   // FLIP: animate existing children from where they were to where they are.
   function flip(mutate) {
@@ -67,9 +108,9 @@
   }
 
   function bubble(who, html) {
-    const p = document.createElement('p');
-    p.className = `b ${who} tail`;
-    p.innerHTML = html;
+    const p = html instanceof Element ? html : document.createElement('p');
+    p.className = `b ${who} tail${html === p ? ' voice' : ''}`;
+    if (html !== p) p.innerHTML = html;
     // only the last bubble in a run from the same sender keeps its tail
     const prev = [...thread.querySelectorAll('.b')].pop();
     if (prev && prev.classList.contains(who)) prev.classList.remove('tail');
@@ -86,8 +127,36 @@
     await wait(380);
   }
 
+  async function record(secs, id) {
+    const time = rec.querySelector('.rec-time');
+    time.textContent = '0:00';
+    phone.classList.add('recording');
+    for (let s = 1; s <= secs; s++) {
+      await wait(800);
+      await gate(id);
+      time.textContent = `0:0${s}`;
+    }
+    await wait(350);
+    phone.classList.remove('recording');
+  }
+
+  // Artha has heard the note: its words appear under the waveform
+  async function transcribe(b, id) {
+    const line = b.querySelector('.voice-text');
+    const words = line.textContent.split(' ');
+    flip(() => {
+      line.hidden = false;
+      line.innerHTML = words.map(w => `<span>${w}</span>`).join(' ');
+    });
+    [...line.children].forEach((w, i) =>
+      w.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, delay: 150 + i * 90, fill: 'backwards' }));
+    await wait(500 + words.length * 90);
+    await gate(id);
+  }
+
   async function play() {
     const id = ++run;
+    phone.classList.remove('recording');
     // reset thread to just the "iMessage / Today" header
     const meta = thread.querySelector('.im-meta');
     thread.replaceChildren(meta);
@@ -97,12 +166,14 @@
 
     for (const [who, text] of script) {
       await gate(id);
-      if (who === 'me') {
-        if (inputVisible()) await typeInField(text.replace(/<[^>]+>/g, ''), id);
+      if (who !== 'ai') {
+        const note = who === 'voice' ? voiceNote.cloneNode(true) : null;
+        if (note) { await record(text, id); note.querySelector('.voice-text').hidden = true; }
+        else if (inputVisible()) await typeInField(text.replace(/<[^>]+>/g, ''), id);
         else await wait(700);
         fieldText.textContent = '';
         phone.classList.remove('has-text');
-        const b = bubble('me', text);
+        const b = bubble('me', note || text);
         flip(() => {
           if (delivered) delivered.remove();
           thread.appendChild(b);
@@ -115,6 +186,7 @@
         delivered.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 450, fill: 'backwards' });
         await wait(900);
         delivered.textContent = 'Read';
+        if (note) await transcribe(b, id);
         await wait(500);
       } else {
         const dots = document.createElement('div');

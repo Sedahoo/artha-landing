@@ -277,7 +277,6 @@ html, body { overflow-x: clip; }
 .flow-node { opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(.92); transition: opacity .35s, transform .35s; }
 .flow-node.on { opacity: 1; transform: none; }
 .flow-box { fill: #f2f2f0; stroke: #e1e1dd; stroke-width: 1.2; transition: fill .2s, stroke .2s; }
-.flow-box-r { stroke: none; }
 .flow-node.lit .flow-box { fill: #fff; stroke: var(--ink); stroke-width: 2; }
 .flow-agent .flow-box { fill: #fff; }
 .flow-agent-mark { fill: var(--ink); }
@@ -378,12 +377,11 @@ html, body { overflow-x: clip; }
 /* bubbles: iOS size and real tails */
 .b, .im-b { font-size: 17px; line-height: 1.3; letter-spacing: -.015em; padding: 8px 14px; border-radius: 20px; max-width: 78%; }
 .b.me.tail, .im-b.me.tail, .b.ai.tail, .im-b.ai.tail { border-radius: 20px; }
-.b.tail::before, .b.tail::after, .im-b.tail::before, .im-b.tail::after { content: ""; position: absolute; bottom: 0; height: 20px; }
-.b.me.tail::before, .im-b.me.tail::before { right: -7px; width: 20px; background: var(--im-blue); border-bottom-left-radius: 16px 14px; }
-.b.me.tail::after, .im-b.me.tail::after { right: -26px; width: 26px; background: #fff; border-bottom-left-radius: 10px; }
-.b.ai.tail::before, .im-b.ai.tail::before { left: -7px; width: 20px; background: var(--im-grey); border-bottom-right-radius: 16px 14px; }
-.b.ai.tail::after, .im-b.ai.tail::after { left: -26px; width: 26px; background: #fff; border-bottom-right-radius: 10px; }
-.bubble.user .im-b.me.tail::after, .bubble.agent .im-b.ai.tail::after { background: #fff; }
+/* the tail is one clipped shape, so it works on any background */
+.b.tail::before, .im-b.tail::before { content: ""; position: absolute; bottom: 0; width: 20px; height: 20px; }
+.b.tail::after, .im-b.tail::after { content: none; }
+.b.me.tail::before, .im-b.me.tail::before { right: -7px; background: var(--im-blue); clip-path: path("M13 0H0V6A16 14 0 0 0 16 20H20V19.54A10 10 0 0 1 13 10Z"); }
+.b.ai.tail::before, .im-b.ai.tail::before { left: -7px; background: var(--im-grey); clip-path: path("M7 0H20V6A16 14 0 0 1 4 20H0V19.54A10 10 0 0 0 7 10Z"); }
 .im-delivered { font-size: 12px; font-weight: 500; }
 
 /* typing indicator sized to match */
@@ -451,3 +449,33 @@ html, body { overflow-x: clip; }
 .pay-phone.has-text .im-send { scale: 1; }
 .pay-phone.has-text .mic { opacity: 0; }
 .pay-phone .im-delivered { transition: opacity .3s; }
+
+/* Approvals phone: voice note */
+.b.voice { display: flex; flex-direction: column; gap: 6px; padding: 9px 14px 10px 10px; }
+.b.voice { cursor: pointer; }
+.voice-row { display: flex; align-items: center; gap: 9px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; border-radius: 16px; }
+.voice-row:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.voice .i-pause, .voice.playing .i-play { display: none; }
+.voice.playing .i-pause { display: inline; }
+.voice.playing .voice-play svg { margin-left: 0; }
+.voice .w-played { clip-path: inset(0 calc(100% - var(--played, 0) * 100%) 0 0); clip-path: inset(0 calc(100% - var(--played, 0) * 100%) 0 0) view-box; }
+.voice.started .w-all { opacity: .45; }
+.voice-play { flex: none; width: 32px; height: 32px; border-radius: 50%; background: #fff; display: grid; place-items: center; }
+.voice-play svg { width: 12px; height: 14px; margin-left: 2px; fill: var(--im-blue); }
+.voice-wave { flex: none; width: 124px; height: 31px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; }
+.voice-time { font-size: 14px; font-variant-numeric: tabular-nums; }
+.voice-text { font-size: 15px; line-height: 1.3; padding-left: 4px; max-width: 218px; }
+.voice-text[hidden] { display: none; }
+
+/* recording, in the text field */
+.rec { position: absolute; inset: 0; display: flex; align-items: center; gap: 8px; padding: 0 16px; opacity: 0; transition: opacity .2s; }
+.pay-phone.recording .rec { opacity: 1; }
+.pay-phone.recording :is(.field-ph, .mic) { opacity: 0; }
+.rec-dot { flex: none; width: 9px; height: 9px; border-radius: 50%; background: #ff3b30; }
+.rec-time { font-size: 15px; font-variant-numeric: tabular-nums; }
+.rec-bars { flex: 1; display: flex; align-items: center; justify-content: space-between; height: 22px; }
+.rec-bars i { width: 2.5px; height: 100%; border-radius: 2px; background: #ff3b30; transform: scaleY(.15); }
+.pay-phone.recording .rec-dot { animation: blink 1s steps(1) infinite; }
+.pay-phone.recording .rec-bars i { animation: recbar .7s ease-in-out infinite alternate; }
+.rec-bars i:nth-child(3n) { animation-delay: -.25s !important; } .rec-bars i:nth-child(4n+1) { animation-delay: -.5s !important; } .rec-bars i:nth-child(5n+2) { animation-delay: -.4s !important; }
+@keyframes recbar { to { transform: scaleY(.9); } }
